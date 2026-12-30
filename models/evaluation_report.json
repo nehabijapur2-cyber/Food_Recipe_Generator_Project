@@ -1,0 +1,109 @@
+{
+    "evaluation_summary": {
+        "test_samples": 24,
+        "category_accuracy": 0.875,
+        "category_weighted_f1": 0.8697,
+        "top_1_recommendation_hit_rate": 1.0,
+        "top_3_recommendation_hit_rate": 1.0,
+        "top_5_recommendation_hit_rate": 1.0
+    },
+    "per_category_metrics": {
+        "Fruits": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1-score": 0.75,
+            "support": 3.0
+        },
+        "Healthy Foods": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+        },
+        "Non-Vegetarian Recipes": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 4.0
+        },
+        "Protein-Rich Foods": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+        },
+        "Unhealthy Foods": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+        },
+        "Vegetables": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+        },
+        "Vegetarian Recipes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+        },
+        "accuracy": 0.875,
+        "macro avg": {
+            "precision": 0.9142857142857144,
+            "recall": 0.8809523809523808,
+            "f1-score": 0.8722222222222223,
+            "support": 24.0
+        },
+        "weighted avg": {
+            "precision": 0.9166666666666666,
+            "recall": 0.875,
+            "f1-score": 0.8696759259259258,
+            "support": 24.0
+        }
+    },
+    "sample_inferences": [
+        {
+            "input": {
+                "ingredients": "tomato cheese basil pasta",
+                "dietary": "Vegetarian",
+                "cuisine": "Italian"
+            },
+            "predicted_category": "Vegetarian Recipes",
+            "top_recipe_match": "Rustic Garlic Tomato Pasta (Variation 44)",
+            "match_score": 88.3
+        },
+        {
+            "input": {
+                "ingredients": "chicken breast garlic lemon rosemary",
+                "dietary": "High-Protein",
+                "cuisine": "Continental"
+            },
+            "predicted_category": "Non-Vegetarian Recipes",
+            "top_recipe_match": "Pan-Seared Rosemary Herb Chicken (Variation 17)",
+            "match_score": 89.5
+        },
+        {
+            "input": {
+                "ingredients": "paneer spinach garlic onion",
+                "dietary": "Vegetarian",
+                "cuisine": "Indian"
+            },
+            "predicted_category": "Vegetarian Recipes",
+            "top_recipe_match": "Palak Paneer",
+            "match_score": 83.0
+        },
+        {
+            "input": {
+                "ingredients": "apple almonds cinnamon honey",
+                "dietary": "Vegan",
+                "cuisine": "Continental"
+            },
+            "predicted_category": "Fruits",
+            "top_recipe_match": "Crisp Apple & Cinnamon Almond Snack",
+            "match_score": 90.8
+        }
+    ]
+}

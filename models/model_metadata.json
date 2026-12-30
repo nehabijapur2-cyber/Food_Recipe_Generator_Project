@@ -1,0 +1,24 @@
+{
+    "model_name": "AntigravityCustomFoodRecipeRanker",
+    "version": "1.0.0",
+    "trained_date": "2026-12-30T20:03:34.599327",
+    "total_dataset_records": 116,
+    "train_samples": 92,
+    "test_samples": 24,
+    "category_test_accuracy": 0.875,
+    "category_test_f1": 0.8697,
+    "score_regressor_r2": 0.0,
+    "score_regressor_rmse": 0.0958,
+    "categories": [
+        "Fruits",
+        "Healthy Foods",
+        "Non-Vegetarian Recipes",
+        "Protein-Rich Foods",
+        "Unhealthy Foods",
+        "Vegetables",
+        "Vegetarian Recipes"
+    ],
+    "framework": "Scikit-Learn / NumPy / Pandas",
+    "external_api_used": false,
+    "pretrained_weights_used": false
+}
