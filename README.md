@@ -1,165 +1,183 @@
 # Food Recipe Generator – Generative AI Project
 
-A complete, end-to-end Generative AI platform designed to recognize food ingredients from images and generate custom recipes, supported by deterministic nutrition calculation and a voice-assisted cooking mode.
+## 1. Project Overview
 
----
+Food Recipe Generator is a machine-learning-based web application that helps users discover and generate recipes using available ingredients and food preferences.
 
-## Strict AI Guidelines & Compliance
+The application uses a custom-trained machine learning model to recommend suitable recipes. It provides recipe details, cooking instructions, ingredient matching, and recipe search functionality.
 
-1. **NO Pretrained Models / Embeddings / Weights**:
-   - ResNet, MobileNet, EfficientNet, VGG, BERT, GPT-2/3/4, T5, LLaMA, Word2Vec, GloVe, etc., are strictly excluded.
-2. **NO Transfer Learning or Fine-Tuning**:
-   - Both AI models are architected from scratch and initialized strictly with random Gaussian / Kaiming / Xavier distributions.
-3. **NO External AI APIs**:
-   - Gemini API, OpenAI API, Hugging Face pretrained checkpoints, or external generation APIs are prohibited.
-4. **Self-Prepared Datasets**:
-   - Datasets are curated, prepared, tokenized, and preprocessed locally.
-5. **Radical Transparency**:
-   - The application strictly distinguishes between untrained baseline models (random weights) and trained models with verified evaluation metrics.
+The project combines Python, Flask, machine learning, and web technologies to make recipe discovery easier and more convenient.
 
----
+## 2. Project Objectives
 
-## Two Core AI Models (Built & Trained from Scratch)
+- Generate suitable recipes based on available ingredients.
+- Recommend recipes using a custom-trained machine learning model.
+- Support recipe searching and dietary preferences.
+- Provide cooking instructions and recipe details.
+- Store recipe information using local database and JSON storage.
+- Evaluate the performance of the trained machine learning model.
 
-### 1. Custom Ingredient Recognition Model (`ai_models/ingredient_recognition/`)
-- **Architecture**: `IngredientCNN` (Deep Convolutional Residual Network built from raw PyTorch modules).
-- **Weight Initialization**: Kaiming Normal for Conv2D, Xavier Uniform for Linear, zeros for biases.
-- **Input Pipeline**: Accepts user-uploaded images or live camera frame captures via HTML5 Canvas. Resizes to 128x128 with custom data augmentations (flips, random rotation, brightness & contrast jitter).
-- **Output**: Multi-class softmax probabilities, top-k predicted ingredients, confidence scores, and latency.
-- **Active Learning Feedback**: Real-time user correction mechanism allowing users to correct misclassifications, saving correction logs to SQLite for active dataset refinement.
+## 3. Technologies Used
 
-### 2. Custom Recipe Generation Model (`ai_models/recipe_generation/`)
-- **Architecture**: `RecipeTransformerDecoder` (Autoregressive Causal Generative Transformer built with raw PyTorch `CausalSelfAttention`, Multi-Head Attention, Pre-LN Transformer Blocks, and Positional Embeddings).
-- **Weight Initialization**: Normal distribution $\mathcal{N}(0, 0.02)$, zero biases, LayerNorm weights set to 1.0.
-- **Custom Tokenizer**: `RecipeTokenizer` built from the recipe dataset corpus with domain-specific special tokens (`<ingr_start>`, `<ingr_end>`, `<title_start>`, `<title_end>`, `<steps_start>`, `<steps_end>`, `<servings_start>`, `<servings_end>`).
-- **Generation Engine**: Autoregressive decoding conditioned on identified or manual ingredients, utilizing temperature, top-k, and nucleus (top-p) sampling.
-- **Structured Parsing**: Generates complete recipe title, ingredient quantities, cooking instructions, servings, prep time, and accurately identifies missing pantry items and optional enhancements.
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | Flask |
+| Frontend | HTML, CSS, JavaScript |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Database | SQLite |
+| Additional Storage | JSON |
+| Model Serialization | Pickle |
+| Development Environment | Visual Studio Code |
 
----
+## 4. Main Features
 
-## Supporting Application Features
+### 4.1 Ingredient-Based Recipe Generation
+Users can enter available ingredients and receive suitable recipe recommendations.
 
-1. **Dashboard with 53 Curated Food Items**:
-   - 8 Culinary Categories: Soups & Appetizers, Breakfast & Brunch, Main Courses & Curries, Pastas & Noodles, Salads & Bowls, Rice & Grains, Breads & Wraps, Desserts & Healthy Drinks.
-   - Filtering by category, cuisine, and ingredients with one-click quick cooking.
-2. **Deterministic Nutrition Engine**:
-   - Uses reliable food-composition data (USDA/ICMR reference metrics per 100g).
-   - Deterministically calculates exact calories (kcal), protein (g), carbohydrates (g), fat (g), dietary fiber (g), sodium, and micronutrients.
-   - Calculates macronutrient caloric distribution (% protein, % carbs, % fat) with zero generative hallucinations.
-3. **Interactive Step-by-Step Cooking Mode with Voice Controls**:
-   - Powered by browser-native Web Speech API.
-   - Comprehensive controls: `Play / Speak`, `Pause`, `Resume`, `Stop`, `Replay`, `Previous Step`, `Next Step`, and speech rate slider.
-4. **User Authentication & Profiles**:
-   - Registration and login with PBKDF2-SHA256 password hashing.
-   - User favorites management and generation history tracking.
-5. **Admin & Dataset Telemetry Panel**:
-   - Transparent model status monitor (untrained vs trained checkpoints, loss, perplexity, accuracy).
-   - Local dataset repository inspection (ingredient classes, image counts, recipe count).
-   - Active learning user-corrections audit table.
+### 4.2 Machine Learning-Based Recommendations
+A custom-trained machine learning model helps rank and recommend recipes based on ingredient matching.
 
----
+### 4.3 Recipe Search
+Users can search for recipes using recipe names or ingredients.
 
-## Project Structure
+### 4.4 Dietary Preferences
+Users can select supported dietary categories when generating recipes.
 
-```
-c:\foodreceipe/
+### 4.5 Recipe Information
+The application provides available recipe details and cooking instructions.
+
+### 4.6 Local Data Storage
+Recipe information and application data are managed using SQLite and JSON-based storage.
+
+## 5. Machine Learning Model
+
+The project uses a custom-trained recipe recommendation model.
+
+The model includes:
+
+- Recipe dataset preprocessing.
+- Ingredient data processing.
+- Feature preparation.
+- Recipe matching and ranking.
+- Recipe recommendation and inference.
+- Model evaluation.
+
+The trained model and preprocessing components are stored in the `models/` directory.
+
+The project uses its own trained model files rather than relying on an external pretrained generative AI service.
+
+## 6. Model Evaluation
+
+The trained model was evaluated using the following metrics:
+
+| Evaluation Metric | Result |
+|---|---:|
+| Accuracy | 87.50% |
+| Weighted F1 Score | 0.8697 |
+| Top-1 Category Match | 100% |
+| Top-3 Category Match | 100% |
+| Top-5 Category Match | 100% |
+
+The evaluation report is saved in `models/evaluation_report.json`.
+
+## 7. Project Structure
+
+```text
+Food_Recipe_Generator_Project/
 │
-├── README.md                      # Project architecture, guidelines & phase roadmap
-├── requirements.txt               # Dependencies
-├── food_recipe.db                 # SQLite database for persistence
+├── frontend/
+│   └── index.html
 │
-├── ai_models/                     # Core Custom AI Models (Strictly from scratch)
-│   ├── __init__.py
-│   ├── ingredient_recognition/    # Model 1: Custom Deep Learning Classifier
-│   │   ├── __init__.py
-│   │   ├── architecture.py        # IngredientCNN (ResNet-style ConvNet from scratch)
-│   │   ├── dataset.py             # Custom PIL/PyTorch dataset loader & augmentations
-│   │   ├── train.py               # Training loop with CrossEntropyLoss, AdamW & scheduler
-│   │   ├── predict.py             # Inference pipeline returning top-k & confidence
-│   │   ├── labels.json            # Target ingredient classes
-│   │   └── weights/               # Trained checkpoints directory
-│   │
-│   └── recipe_generation/         # Model 2: Custom Generative AI Model
-│       ├── __init__.py
-│       ├── architecture.py        # RecipeTransformerDecoder (Causal autoregressive transformer)
-│       ├── tokenizer.py           # Custom vocabulary & tokenizer from recipe corpus
-│       ├── dataset.py             # Tokenization, causal masking & batching
-│       ├── train.py               # Autoregressive training loop & perplexity tracking
-│       ├── generate.py            # Autoregressive inference with sampling & structured parsing
-│       ├── vocab.json             # Trained vocabulary mapping
-│       └── weights/               # Trained checkpoints directory
+├── models/
+│   ├── evaluation_report.json
+│   ├── model_metadata.json
+│   ├── preprocessor.pkl
+│   └── trained_recipe_model.pkl
 │
-├── datasets/                      # Datasets prepared & curated locally
-│   ├── ingredients/               # Labeled ingredient images for Model 1
-│   ├── recipes/                   # Structured recipe JSON corpus for Model 2
-│   │   └── catalog_53.json        # 53 Curated recipes across 8 categories
-│   └── nutrition/                 # Structured food composition data
-│       └── food_composition.json  # USDA/ICMR reference nutrition metrics per 100g
-│
-├── backend/                       # Supporting Full-stack Backend (FastAPI)
-│   ├── __init__.py
-│   ├── main.py                    # FastAPI entrypoint & router configuration
-│   ├── config.py                  # Environment paths & settings
-│   ├── database.py                # SQLite database persistence layer
-│   ├── schemas/                   # Pydantic models for validation
-│   ├── routers/                   # API route handlers
-│   │   ├── auth.py                # User registration & login
-│   │   ├── ingredients.py         # Image upload, camera & user correction
-│   │   ├── recipes.py             # Recipe generation & missing items
-│   │   ├── dashboard.py           # 53 food items catalog queries
-│   │   ├── nutrition.py           # Deterministic nutrition calculator
-│   │   ├── user_profile.py        # Favorites & generation history
-│   │   └── admin.py               # Model health & dataset telemetry
-│   └── services/
-│       ├── model_service.py       # Manages model instances & status reporting
-│       └── nutrition_engine.py    # Deterministic macro/micro calculation engine
-│
-├── frontend/                      # Modern responsive web interface
-│   ├── index.html                 # Tabbed application layout
-│   ├── css/
-│   │   └── styles.css             # Polished UI theme, cards, audio controls
-│   └── js/
-│       ├── api.js                 # API client for backend communication
-│       ├── camera.js              # Camera capture & file upload module
-│       ├── cooking_mode.js        # Web Speech audio narration controls
-│       └── app.js                 # Main UI controller & state management
-│
-└── tests/                         # Automated test suite
-    ├── test_ingredient_model.py   # Model 1 architecture & forward pass tests
-    ├── test_recipe_model.py       # Model 2 transformer & generation tests
-    └── test_backend_api.py        # Backend endpoints tests
+├── app.py
+├── data_preprocessing.py
+├── db_manager.py
+├── model_evaluation.py
+├── recipe_model.py
+├── train_model.py
+├── recipe_dataset.csv
+├── food_recipe.db
+├── food_recipe_store.json
+├── requirements.txt
+├── README.md
+└── RUN_GUIDE.md
 ```
 
----
+## 8. Installation and Execution
 
-## Small-Phase Implementation Roadmap
+### Step 1: Clone the Repository
 
-- **Phase 1: Project Blueprint & Initial Architecture Setup** *(Completed)*
-  - Environment inspection & dependency setup.
-  - Complete project directory structure creation.
-  - Custom deep learning & generative transformer architectures designed from scratch.
-  - Definition of 53 food items across 8 categories and structured nutrition database.
-  - Full-stack FastAPI backend and modern frontend interface with audio cooking mode and camera modules.
-  - Review and approval request.
+```bash
+git clone https://github.com/nehabijapur2-cyber/Food_Recipe_Generator_Project.git
+```
 
-- **Phase 2: Dataset Preparation & Curation** *(Upcoming)*
-  - Curate and expand ingredient image dataset for Model 1 across target classes with augmentation pipelines.
-  - Prepare and augment rich recipe dataset JSON with diverse ingredients, cooking methods, and step variations for Model 2.
-  - Expand food-composition tables and build dataset inspection tools in the Admin panel.
+### Step 2: Open the Project Directory
 
-- **Phase 3: Model 1 Training & Evaluation (Ingredient Recognition)**
-  - Execute training of `IngredientCNN` strictly from random weights.
-  - Track loss curves, validation accuracy, top-1 and top-3 accuracy.
-  - Save best checkpoint to `ai_models/ingredient_recognition/weights/ingredient_cnn_best.pt`.
-  - Validate image upload and camera inference on live test samples.
+```bash
+cd Food_Recipe_Generator_Project
+```
 
-- **Phase 4: Model 2 Training & Evaluation (Recipe Generation)**
-  - Build vocabulary using `RecipeTokenizer` from recipe corpus.
-  - Train `RecipeTransformerDecoder` autoregressively with causal masking from random weights.
-  - Monitor training loss, validation loss, and perplexity ($e^{\text{loss}}$).
-  - Save best checkpoint to `ai_models/recipe_generation/weights/recipe_transformer_best.pt`.
-  - Test recipe generation with varied temperature and top-k/top-p sampling.
+### Step 3: Create a Virtual Environment
 
-- **Phase 5: Full-Stack Integration & End-to-End Verification**
-  - Verify complete loop: Image/Camera Capture $\rightarrow$ Ingredient Recognition $\rightarrow$ User Correction $\rightarrow$ Generative Recipe Inference $\rightarrow$ Deterministic Nutrition $\rightarrow$ Audio Cooking Mode.
-  - Automated testing with PyTest.
+```bash
+python -m venv .venv
+```
+
+### Step 4: Activate the Virtual Environment
+
+For Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Step 5: Install Required Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 6: Run the Application
+
+```bash
+python app.py
+```
+
+### Step 7: Open the Application
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+## 9. Model Evaluation
+
+To evaluate the trained machine learning model, execute:
+
+```bash
+python model_evaluation.py
+```
+
+The evaluation results are displayed in the terminal and saved in the models directory.
+
+## 10. GitHub Repository
+
+Project Repository:
+
+https://github.com/nehabijapur2-cyber/Food_Recipe_Generator_Project
+
+## 11. Conclusion
+
+The Food Recipe Generator project demonstrates the application of machine learning and web development in recipe recommendation and generation.
+
+By combining a custom-trained machine learning model, ingredient-based matching, recipe search, and local data storage, the application provides a convenient platform for discovering recipes using available ingredients.
+
+The project also demonstrates practical implementation of Python programming, machine learning, data preprocessing, model evaluation, and Flask-based web application development.
