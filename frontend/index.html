@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBite | AI Food Recipe Generator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fffaf4;color:#292b25}
+header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;position:sticky;top:0;z-index:2}
+.logo{font-size:25px;font-weight:bold;color:#31834c}
+nav a{margin-left:22px;text-decoration:none;color:#444;font-size:14px}
+.hero{padding:65px 8%;text-align:center;background:linear-gradient(120deg,#eff9ed,#fff3df)}
+.hero h1{font-size:clamp(30px,5vw,48px);margin-bottom:15px}
+.hero h1 span{color:#31834c}
+.hero p{color:#666;line-height:1.7}
+main{max-width:1050px;margin:35px auto;padding:0 20px}
+.panel{background:white;padding:28px;border-radius:18px;box-shadow:0 5px 25px #0000000c}
+h2{margin-bottom:20px}
+label{display:block;font-weight:bold;font-size:14px;margin:15px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;background:#fff;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+button{border:0;background:#31834c;color:white;padding:14px 22px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:20px}
+button:hover{background:#24673a}
+.secondary{background:#eaf4e9;color:#28683c}
+.status{margin-top:15px;color:#555}
+.results{margin-top:35px}
+.recipe{background:white;border:1px solid #eee;border-radius:14px;padding:20px;margin:15px 0;line-height:1.7}
+.recipe h3{color:#28733f;margin-bottom:8px}
+.recipe ul,.recipe ol{padding-left:22px}
+.meta{color:#777;font-size:13px;margin:8px 0}
+.tag{display:inline-block;background:#edf6eb;color:#28733f;padding:5px 10px;border-radius:20px;font-size:12px;margin:3px}
+.searchbar{display:flex;gap:10px}
+.searchbar input{flex:1}
+.searchbar button{margin:0}
+footer{text-align:center;padding:30px;color:#888;font-size:13px}
+@media(max-width:650px){header{padding:15px;flex-wrap:wrap}nav{margin-top:12px}nav a{margin:0 8px}.grid{grid-template-columns:1fr}.searchbar{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🥗 SmartBite</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#generator">AI Generator</a>
+  <a href="#search">Recipes</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <h1>Cook Smarter with <span>AI</span></h1>
+ <p>Enter the ingredients you have. Let our AI recommend delicious recipes<br>
+ that match your food preferences and cooking time.</p>
+</section>
+
+<main>
+<section class="panel" id="generator">
+ <h2>✨ AI Recipe Generator</h2>
+ <form id="recipeForm">
+  <label for="ingredients">Available ingredients</label>
+  <input id="ingredients" placeholder="Example: tomato, cheese, basil, garlic" required>
+
+  <div class="grid">
+   <div>
+    <label for="category">Food category</label>
+    <select id="category">
+     <option value="All">All Categories</option>
+     <option value="Vegetarian">Vegetarian</option>
+     <option value="Non-Vegetarian">Non-Vegetarian</option>
+     <option value="Protein">Protein-rich</option>
+    </select>
+   </div>
+   <div>
+    <label for="dietary">Dietary preference</label>
+    <select id="dietary">
+     <option value="All">All</option>
+     <option value="Vegetarian">Vegetarian</option>
+     <option value="Vegan">Vegan</option>
+     <option value="High-Protein">High Protein</option>
+    </select>
+   </div>
+   <div>
+    <label for="cuisine">Cuisine</label>
+    <select id="cuisine">
+     <option value="">Any Cuisine</option>
+     <option value="Indian">Indian</option>
+     <option value="Continental">Continental</option>
+     <option value="Italian">Italian</option>
+     <option value="Chinese">Chinese</option>
+    </select>
+   </div>
+   <div>
+    <label for="servings">Number of servings</label>
+    <input id="servings" type="number" min="1" max="20" value="2">
+   </div>
+   <div>
+    <label for="maxTime">Maximum cooking time (minutes)</label>
+    <input id="maxTime" type="number" min="5" value="35">
+   </div>
+  </div>
+  <button type="submit" id="generateBtn">Generate AI Recipes</button>
+  <p class="status" id="generateStatus"></p>
+ </form>
+</section>
+
+<section class="results" id="results"></section>
+
+<section class="panel" id="search" style="margin-top:35px">
+ <h2>🔎 Search Recipes</h2>
+ <form id="searchForm" class="searchbar">
+  <input id="searchInput" placeholder="Search by recipe or ingredient...">
+  <button type="submit">Search</button>
+ </form>
+ <div id="searchResults"></div>
+</section>
+</main>
+
+<footer>SmartBite – AI-Based Food Recipe Generator</footer>
+
+<script>
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c =>
+ ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])
+);
+
+function listItems(items){
+ if(!Array.isArray(items)) return "";
+ return items.map(x=>`<li>${esc(typeof x==="object" ? JSON.stringify(x) : x)}</li>`).join("");
+}
+
+function recipeCard(recipe){
+ if(!recipe || typeof recipe !== "object") return "";
+ const name = recipe.name || recipe.title || "Recommended Recipe";
+ const ingredients = recipe.ingredients || [];
+ const steps = recipe.steps || recipe.instructions || [];
+ const metrics = [
+  recipe.cooking_time ? `${recipe.cooking_time} min` : "",
+  recipe.calories ? `${recipe.calories} kcal` : "",
+  recipe.protein ? `${recipe.protein}g protein` : ""
+ ].filter(Boolean).join(" · ");
+
+ return `<article class="recipe">
+  <h3>${esc(name)}</h3>
+  <div class="meta">${esc(metrics)}</div>
+  ${recipe.description ? `<p>${esc(recipe.description)}</p>` : ""}
+  ${ingredients.length ? `<p><b>Ingredients</b></p><ul>${listItems(ingredients)}</ul>` : ""}
+  ${steps.length ? `<p><b>Preparation</b></p><ol>${listItems(steps)}</ol>` : ""}
+  ${recipe.match_percentage !== undefined ? `<span class="tag">${esc(recipe.match_percentage)}% match</span>` : ""}
+ </article>`;
+}
+
+function objectDetails(obj){
+ if(!obj || typeof obj!=="object") return `<p>${esc(obj)}</p>`;
+ const ignored = ["ingredients","steps","instructions","name","title","description"];
+ let html = "";
+ for(const [key,value] of Object.entries(obj)){
+  if(ignored.includes(key.toLowerCase())) continue;
+  if(value !== null && typeof value !== "object"){
+   html += `<p><b>${esc(key.replaceAll("_"," "))}:</b> ${esc(value)}</p>`;
+  }
+ }
+ return html;
+}
+
+document.getElementById("recipeForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const status=document.getElementById("generateStatus");
+ const results=document.getElementById("results");
+ const btn=document.getElementById("generateBtn");
+ status.textContent="Generating recipes with AI. Please wait...";
+ results.innerHTML="";
+ btn.disabled=true;
+
+ const data={
+  ingredients:document.getElementById("ingredients").value.trim(),
+  category:document.getElementById("category").value,
+  dietary:document.getElementById("dietary").value,
+  cuisine:document.getElementById("cuisine").value || null,
+  servings:Number(document.getElementById("servings").value),
+  max_time:Number(document.getElementById("maxTime").value)
+ };
+
+ try{
+  const response=await fetch("/api/recipes/generate",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(data)
+  });
+  const result=await response.json();
+  if(!response.ok) throw new Error(result.message || "Recipe generation failed.");
+
+  const generated=result.generated_recipe || {};
+  const matches=result.recommended_matches || [];
+
+  let html=`<h2>🍽️ Your AI Recipe Results</h2>
+   <p>Predicted category: <span class="tag">${esc(result.predicted_category || "Recipe")}</span></p>
+   <article class="recipe">
+    <h3>✨ AI Generated Recipe</h3>
+    <h2>${esc(generated.name || generated.title || "Your Custom Recipe")}</h2>
+    ${generated.description ? `<p>${esc(generated.description)}</p>` : ""}
+    ${objectDetails(generated)}
+    ${(generated.ingredients || []).length ? `<p><b>Ingredients</b></p><ul>${listItems(generated.ingredients)}</ul>` : ""}
+    ${(generated.steps || generated.instructions || []).length ? `<p><b>Preparation</b></p><ol>${listItems(generated.steps || generated.instructions)}</ol>` : ""}
+   </article>
+   <h2>Recommended Recipe Matches</h2>`;
+
+  if(matches.length) html+=matches.map(recipeCard).join("");
+  else html+="<p>No recommended matches were returned.</p>";
+
+  results.innerHTML=html;
+  status.textContent="Recipes generated successfully!";
+ }catch(error){
+  status.textContent="Error: "+error.message;
+ }finally{
+  btn.disabled=false;
+ }
+});
+
+document.getElementById("searchForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const output=document.getElementById("searchResults");
+ const query=document.getElementById("searchInput").value.trim();
+ output.innerHTML="<p class='status'>Searching recipes...</p>";
+ try{
+  const response=await fetch("/api/recipes/search?q="+encodeURIComponent(query));
+  const result=await response.json();
+  if(!response.ok) throw new Error("Search failed");
+  output.innerHTML=result.recipes?.length
+   ? result.recipes.map(recipeCard).join("")
+   : "<p>No recipes found.</p>";
+ }catch(error){
+  output.innerHTML=`<p class="status">Error: ${esc(error.message)}</p>`;
+ }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+{
+  "users": [
+    {
+      "name": "Sneha",
+      "email": "sneha@example.com",
+      "password": "scrypt:32768:8:1$6MX0WjFJKPS1g1pY$e2b3f934ad9263a15b1023ef1843ef88245c27ef632d951227175aeaf9a51e314fa83a335a418adb2dfb437e40d9b692c9ac1b0d3ae7fdb70659d712cbb223ff",
+      "goal_calories": 2000,
+      "created_at": "2026-11-16T23:05:18.554578",
+      "_id": "5ab99f86-99dd-4c76-af49-f9ca23f89d83"
+    },
+    {
+      "name": "Priya Patel",
+      "email": "priya.patel@example.com",
+      "password": "scrypt:32768:8:1$AybDxTL7aGiT8HHF$80ea8d87602fccbfdc07921026b8c4133fade731c42b0d05afc485f53554087c2d653c819560d2bd78b3c77aaa0d64b9142deb9e06a283001d7a58dc92bf37cf",
+      "goal_calories": 2000,
+      "goal_protein": 75,
+      "goal_carbs": 250,
+      "goal_fat": 70,
+      "created_at": "2026-11-16T23:13:59.682280",
+      "_id": "e7f22c80-7e65-4ed6-aed9-80f60157a9dd"
+    },
+    {
+      "name": "Priya Patel",
+      "email": "priya.0d0380@example.com",
+      "password": "scrypt:32768:8:1$d21ef9NbRZNnCeYC$b1c01360a1b3ae5032ac1ed56367e085fa03bca16160ea7f789509a5eb0f524690715ee41313e55912915a88ecc0d17b09255c0e2e033df977d928f8d97900f5",
+      "goal_calories": 2000,
+      "goal_protein": 75,
+      "goal_carbs": 250,
+      "goal_fat": 70,
+      "created_at": "2026-11-16T23:19:03.192736",
+      "_id": "4e2a04c7-37cc-4ef9-a6a4-0bcc4f02adde"
+    },
+    {
+      "name": "sneha",
+      "email": "sneha@gmail.com",
+      "password": "scrypt:32768:8:1$20obRe4vxSCHCAQI$2913175fab3fc826c68ba35a31accf487e486a7b33fbc037722a335461a94526b0daf8b2f7c3c6eabb0669a37964a478a71db456bcda02f86c8f4868d1c7da8f",
+      "goal_calories": 2000,
+      "goal_protein": 75,
+      "goal_carbs": 250,
+      "goal_fat": 70,
+      "created_at": "2026-11-23T19:43:17.248054",
+      "_id": "87db20c1-bf81-4ee1-a2f5-deb6f6c13960"
+    }
+  ],
+  "meals": [
+    {
+      "meal_id": "meal_1",
+      "user_email": "sneha@example.com",
+      "slot": "Breakfast",
+      "time": "8:00 AM",
+      "name": "Oats with Fruits",
+      "calories": 350,
+      "protein": 15,
+      "image": "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=600&auto=format&fit=crop&q=80",
+      "ingredients": [
+        "Rolled oats",
+        "Almond milk",
+        "Banana",
+        "Berries"
+      ],
+      "_id": "1e3eb364-726b-4aba-8f08-fe4f710f6336"
+    },
+    {
+      "meal_id": "meal_2",
+      "user_email": "sneha@example.com",
+      "slot": "Lunch",
+      "time": "1:00 PM",
+      "name": "Rice, Dal, Salad",
+      "calories": 550,
+      "protein": 20,
+      "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&auto=format&fit=crop&q=80",
+      "ingredients": [
+        "Steamed Rice",
+        "Yellow Dal Tadka",
+        "Fresh Garden Salad"
+      ],
+      "_id": "38c7b0d0-a43c-4e19-8ecc-42ed51339ab2"
+    },
+    {
+      "meal_id": "meal_3",
+      "user_email": "sneha@example.com",
+      "slot": "Evening Snack",
+      "time": "4:30 PM",
+      "name": "Apple & Almonds",
+      "calories": 150,
+      "protein": 6,
+      "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600&auto=format&fit=crop&q=80",
+      "ingredients": [
+        "Crisp Apple",
+        "Roasted Almonds"
+      ],
+      "_id": "de2fa0dc-e150-4978-897a-e9de98cd0a4b"
+    },
+    {
+      "meal_id": "meal_4",
+      "user_email": "sneha@example.com",
+      "slot": "Dinner",
+      "time": "8:00 PM",
+      "name": "Paneer Curry + Roti",
+      "calories": 450,
+      "protein": 18,
+      "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&auto=format&fit=crop&q=80",
+      "ingredients": [
+        "Paneer Curry",
+        "Whole Wheat Roti"
+      ],
+      "_id": "a0585efd-f849-4aca-b976-41dd8b6df969"
+    }
+  ]
+}
